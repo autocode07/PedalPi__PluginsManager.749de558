@@ -74,7 +74,8 @@ class Effect(metaclass=ABCMeta):
         """
         :return list[Output]: Outputs of effect
         """
-        return self._outputs
+        """TODO: Implement this function"""
+        pass
 
     @property
     def active(self):

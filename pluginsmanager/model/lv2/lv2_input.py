@@ -32,8 +32,10 @@ class Lv2Input(Input):
         return self._input['symbol']
 
     @property
+    @property
     def __dict__(self):
-        dictionary = super(Lv2Input, self).__dict__
-        dictionary['index'] = self._input['index']
-
-        return dictionary
+        """TODO: Implement this function"""
+        return {
+            'effect': self.effect,
+            '_input': self._input
+        }
