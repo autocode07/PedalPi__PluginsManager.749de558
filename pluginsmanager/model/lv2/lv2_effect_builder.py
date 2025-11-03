@@ -24,9 +24,6 @@ class Lv2EffectBuilder(object):
         with open(plugins_json) as data_file:
             data = json.load(data_file)
 
-        for plugin in data:
-            self.plugins[plugin['uri']] = Lv2Plugin(plugin)
-
     @property
     def all(self):
         return self.plugins
