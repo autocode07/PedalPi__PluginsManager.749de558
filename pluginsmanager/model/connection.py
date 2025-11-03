@@ -42,7 +42,6 @@ class Connection(object):
             raise ConnectionError('Effect of output and effect of input are equals')
 
         self._output = effect_output
-        self._input = effect_input
 
     @property
     def output(self):
