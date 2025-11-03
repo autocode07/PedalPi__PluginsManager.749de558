@@ -72,10 +72,6 @@ class Pedalboard(object):
             effect.observer = observer
 
     def _effects_observer(self, update_type, effect, index):
-        kwargs = {
-            'index': index,
-            'origin': self
-        }
 
         if update_type == UpdateType.CREATED \
         or update_type == UpdateType.UPDATED:
@@ -89,6 +85,10 @@ class Pedalboard(object):
             effect.observer = MagicMock()
 
         self.observer.on_effect_updated(effect, update_type, **kwargs)
+        kwargs = {
+            'index': index,
+            'origin': self
+        }
 
     def _connections_observer(self, update_type, connection, index):
         self.observer.on_connection_updated(connection, update_type)
