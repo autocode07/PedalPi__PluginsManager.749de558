@@ -49,17 +49,12 @@ class Bank(object):
 
     :param string name: Bank name
     """
+
     def __init__(self, name):
         self.name = name
+        self._observer = None
         self.pedalboards = ObservableList()
         self.pedalboards.observer = self._pedalboards_observer
-
-        self.index = -1
-        self._uuid = str(uuid.uuid4())
-
-        self.manager = None
-
-        self._observer = MagicMock()
 
     @property
     def observer(self):
@@ -68,24 +63,21 @@ class Bank(object):
     @observer.setter
     def observer(self, observer):
         self._observer = observer
-        for pedalboard in self.pedalboards:
-            pedalboard.observer = observer
 
     def _pedalboards_observer(self, update_type, pedalboard, index):
-        kwargs = {
-            'index': index,
-            'origin': self
-        }
-
-        if update_type == UpdateType.CREATED \
-        or update_type == UpdateType.UPDATED:
-            pedalboard.bank = self
-            pedalboard.observer = self.observer
+        # When a pedalboard is added or set, assign this bank to it
+        if update_type in (UpdateType.CREATED, UpdateType.UPDATED):
+            if pedalboard is not None:
+                pedalboard.bank = self
+        
+        # When a pedalboard is removed, remove the bank reference
         elif update_type == UpdateType.DELETED:
-            pedalboard.bank = None
-            pedalboard.observer = MagicMock()
-
-        self.observer.on_pedalboard_updated(pedalboard, update_type, **kwargs)
+            if pedalboard is not None:
+                pedalboard.bank = None
+        
+        # Notify the bank's observer if it exists
+        if self._observer is not None:
+            self._observer(update_type, pedalboard, index)
 
     @property
     def json(self):
@@ -94,15 +86,14 @@ class Bank(object):
 
         :return dict: json representation
         """
-        return self.__dict__
-
-    @property
-    def __dict__(self):
         return {
-            'index': self.index,
             'name': self.name,
             'pedalboards': [pedalboard.json for pedalboard in self.pedalboards]
         }
+
+    @property
+    def __dict__(self):
+        return self.json
 
     def append(self, pedalboard):
         """
