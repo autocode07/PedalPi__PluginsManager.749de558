@@ -21,9 +21,6 @@ class Lv2EffectBuilder(object):
         if plugins_json is None:
             plugins_json = os.path.dirname(__file__) + '/plugins.json'
 
-        with open(plugins_json) as data_file:
-            data = json.load(data_file)
-
         for plugin in data:
             self.plugins[plugin['uri']] = Lv2Plugin(plugin)
 
