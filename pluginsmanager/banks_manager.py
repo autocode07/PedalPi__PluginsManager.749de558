@@ -117,11 +117,6 @@ class ObserverManager(UpdatesObserver):
             if observer != self.scope:
                 observer.on_bank_updated(bank, update_type, **kwargs)
 
-    def on_pedalboard_updated(self, pedalboard, update_type, **kwargs):
-        for observer in self.observers:
-            if observer != self.scope:
-                observer.on_pedalboard_updated(pedalboard, update_type, **kwargs)
-
     def on_effect_updated(self, effect, update_type, **kwargs):
         for observer in self.observers:
             if observer != self.scope:
